@@ -6,6 +6,7 @@ import { StatusBar } from './components/layout/StatusBar';
 import { Hero } from './components/sections/Hero';
 import { About } from './components/sections/About';
 import { FiberSkyProject } from './components/sections/FiberSkyProject';
+import { PhotoboothPermadProject } from './components/sections/PhotoboothPermadProject';
 import { QuizProject } from './components/sections/QuizProject';
 import { PionirProject } from './components/sections/PionirProject';
 import { UiUxProject } from './components/sections/UiUxProject';
@@ -136,6 +137,7 @@ function App() {
                 <Hero />
                 <About />
                 <FiberSkyProject />
+                <PhotoboothPermadProject />
                 <QuizProject />
                 <PionirProject />
                 <UiUxProject />

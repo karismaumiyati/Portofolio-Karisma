@@ -20,6 +20,7 @@ export type SectionId =
   | 'hero' 
   | 'about' 
   | 'fiber-sky' 
+  | 'photobooth-permad'
   | 'quiz' 
   | 'pionir' 
   | 'uiux' 
