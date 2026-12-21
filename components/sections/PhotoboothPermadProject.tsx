@@ -7,7 +7,7 @@ const PROJECT: Project = {
   number: '02',
   title: 'Photobooth Permad',
   description:
-    'A web photobooth for Pionir Permadani 2026 (Vokasi Muda) with 1-photo and 3-photo frames. Guests can shoot with their camera or upload from the gallery, then download or share a 9:16 photo strip.',
+    'Created a web-based photobooth for PIONIR Permadani 2026, with a playful look inspired by the Vokasi Muda theme. Visitors pick a frame, take photos with their camera or upload their own, then download or share their photo strip.',
   techStack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Canvas API'],
   liveUrl: 'https://photobooth-vokasi-muda.vercel.app',
   displayUrl: 'photobooth-vokasi-muda.vercel.app',

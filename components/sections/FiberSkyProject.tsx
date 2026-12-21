@@ -7,7 +7,7 @@ const PROJECT: Project = {
   number: '01',
   title: 'Fiber Sky Indonesia',
   description:
-    'Built the official website for Fiber Sky, a home internet provider, using WordPress and Elementor. Visitors can compare packages, check promos and coverage, then sign up directly from the site.',
+    "Developed the website for Fiber Sky Indonesia, an internet service provider, using WordPress and Elementor. It introduces the company's services, showcases its internet packages, and makes key information easy for potential customers to find.",
   techStack: ['WordPress', 'Elementor', 'Responsive Design'],
   liveUrl: 'https://fibersky.id',
   displayUrl: 'fibersky.id',

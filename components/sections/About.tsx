@@ -18,7 +18,7 @@ const SkillCard = ({ name, icon: Icon, level }: { name: string, icon: any, level
 
 export const About: React.FC = () => {
   return (
-    <section id="about" className="h-screen min-h-[600px] flex items-center justify-center px-6 md:px-20 bg-vscode-bg snap-start">
+    <section id="about" className="min-h-screen py-16 flex items-center justify-center px-6 md:px-20 bg-vscode-bg snap-start">
         <div className="w-full max-w-6xl flex flex-col md:flex-row items-center gap-12">
             {/* ID Card Style Photo */}
             <div className="flex-shrink-0">
@@ -52,11 +52,17 @@ export const About: React.FC = () => {
             <div className="flex-1 w-full">
                 <div className="mb-8">
                     <h2 className="text-3xl font-bold text-white mb-4"><span className="text-vscode-accent">const</span> aboutMe <span className="text-vscode-accent">=</span> <span className="text-[#ce9178]">{'{'}</span></h2>
-                    <p className="text-gray-400 text-sm md:text-base leading-relaxed pl-4 border-l-2 border-[#3e3e42]">
-                        I am a versatile creative developer with a passion for building immersive digital experiences. 
-                        My code is clean, my designs are sharp, and I thrive at the intersection of logic and artistry.
-                        From full-stack development to event documentation, I bring a unique "All-rounder" perspective to every project.
-                    </p>
+                    <div className="text-gray-400 text-sm md:text-base leading-relaxed pl-4 border-l-2 border-[#3e3e42] space-y-3">
+                        <p>
+                            I'm an Internet Engineering student at Universitas Gadjah Mada who enjoys exploring technology and bringing ideas to life.
+                            I'm especially interested in web development, networking, and how digital solutions can make everyday things work better.
+                        </p>
+                        <p>
+                            Beyond the technical side, I enjoy getting involved in events and creative projects. Whether it's building websites,
+                            experimenting with code, working with people, or documenting moments, I like trying different things and learning along the way.
+                        </p>
+                        <p>Still learning, still exploring, and always curious about what's next.</p>
+                    </div>
                     <h2 className="text-3xl font-bold text-white mt-4"><span className="text-[#ce9178]">{'}'}</span>;</h2>
                 </div>
 

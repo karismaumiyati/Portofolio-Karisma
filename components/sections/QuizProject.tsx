@@ -7,7 +7,7 @@ const PROJECT: Project = {
   number: '03',
   title: 'Sekawan vs Setan',
   description:
-    'An interactive character quiz for the short film Sekawan vs Setan. Players answer a few questions to find out which character they are, then save or share their result card.',
+    'Built an interactive character quiz for the short film Sekawan vs Setan. Players answer a few questions to find out which character they are, then save or share their result card.',
   techStack: ['HTML', 'Tailwind CSS', 'JavaScript', 'html2canvas'],
   liveUrl: 'https://sekawan-vs-setan.vercel.app',
   displayUrl: 'sekawan-vs-setan.vercel.app',
