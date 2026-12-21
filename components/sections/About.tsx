@@ -30,7 +30,7 @@ export const About: React.FC = () => {
                     <div className="w-full h-full bg-[#1e1e1e] rounded-lg overflow-hidden flex flex-col">
                         {/* Photo area */}
                         <div className="h-2/3 w-full bg-gray-800 relative overflow-hidden group">
-                            <img src="https://picsum.photos/400/500?grayscale" alt="Profile" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+                            <img src="/about/profile.webp" alt="Karisma Umiyati" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
                             <div className="absolute bottom-0 left-0 w-full bg-blue-600/80 text-white text-xs py-1 text-center font-bold tracking-widest">
                                 DEVELOPER
                             </div>
