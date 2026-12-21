@@ -1,13 +1,17 @@
 import { LucideIcon } from "lucide-react";
 
 export interface Project {
-  id: string;
+  id: SectionId;
+  number: string; // shown as "01. Project"
   title: string;
   description: string;
   techStack: string[];
-  image: string;
-  repoLink?: string;
-  demoLink?: string;
+  liveUrl: string;
+  displayUrl: string; // shown in the mock browser address bar
+  preview: {
+    desktop: string; // tall full-page screenshot, panned on hover
+    mobile: string;
+  };
 }
 
 export interface Skill {
@@ -21,11 +25,8 @@ export type SectionId =
   | 'about' 
   | 'fiber-sky' 
   | 'photobooth-permad'
-  | 'quiz' 
-  | 'pionir' 
-  | 'uiux' 
-  | 'python' 
-  | 'photography' 
+  | 'quiz'
+  | 'python'
   | 'contact';
 
 export interface FileTab {

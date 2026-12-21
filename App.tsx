@@ -8,15 +8,12 @@ import { About } from './components/sections/About';
 import { FiberSkyProject } from './components/sections/FiberSkyProject';
 import { PhotoboothPermadProject } from './components/sections/PhotoboothPermadProject';
 import { QuizProject } from './components/sections/QuizProject';
-import { PionirProject } from './components/sections/PionirProject';
-import { UiUxProject } from './components/sections/UiUxProject';
 import { PythonProjects } from './components/sections/PythonProjects';
-import { Photography } from './components/sections/Photography';
 import { Contact } from './components/sections/Contact';
 import { MouseTrail } from './components/ui/MouseTrail';
 import { FILE_TABS } from './constants';
 import { SectionId } from './types';
-import { X, Code2, FileJson, FileType, Video, FileText, Image, FileCode, Info } from 'lucide-react';
+import { X, Code2, FileJson, FileType, FileText, Info } from 'lucide-react';
 
 function App() {
   const [activeActivity, setActiveActivity] = useState('explorer');
@@ -76,10 +73,7 @@ function App() {
        case 'json': return <FileJson size={13} className="text-[#cbcb41] mr-1.5" />;
        case 'css': return <FileType size={13} className="text-[#42a5f5] mr-1.5" />;
        case 'js': return <Code2 size={13} className="text-[#f1e05a] mr-1.5" />;
-       case 'video': return <Video size={13} className="text-[#ff6b6b] mr-1.5" />;
-       case 'fig': return <FileCode size={13} className="text-[#a259ff] mr-1.5" />;
        case 'py': return <Code2 size={13} className="text-[#3572a5] mr-1.5" />;
-       case 'img': return <Image size={13} className="text-[#b07219] mr-1.5" />;
        case 'md': return <FileText size={13} className="text-[#9e9e9e] mr-1.5" />;
        default: return <FileText size={13} className="text-[#9e9e9e] mr-1.5" />;
      }
@@ -139,10 +133,7 @@ function App() {
                 <FiberSkyProject />
                 <PhotoboothPermadProject />
                 <QuizProject />
-                <PionirProject />
-                <UiUxProject />
                 <PythonProjects />
-                <Photography />
                 <Contact />
             </div>
         </div>

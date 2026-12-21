@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ChevronRight, ChevronDown, Code2, Image, FileJson, FileType, FileText, Video, ExternalLink, GitBranch, Search, MoreHorizontal } from 'lucide-react';
+import { ChevronRight, ChevronDown, Code2, FileJson, FileType, FileText, ExternalLink, GitBranch, Search, MoreHorizontal } from 'lucide-react';
 import { FILE_TABS } from '../../constants';
 import { SectionId } from '../../types';
 
@@ -83,6 +83,9 @@ export const SideBar: React.FC<SideBarProps> = ({ scrollToSection, activeSection
           { name: 'Canva', publisher: 'Design', icon: 'https://upload.wikimedia.org/wikipedia/commons/0/08/Canva_icon_2021.svg', desc: 'Graphic Design Tool' },
           { name: 'GitHub', publisher: 'GitHub', icon: 'https://upload.wikimedia.org/wikipedia/commons/9/91/Octicons-mark-github.svg', desc: 'Version Control' },
           { name: 'WordPress', publisher: 'Automattic', icon: 'https://upload.wikimedia.org/wikipedia/commons/9/98/WordPress_blue_logo.svg', desc: 'CMS Development' },
+          { name: 'Claude Code', publisher: 'Anthropic', icon: 'https://upload.wikimedia.org/wikipedia/commons/b/b0/Claude_AI_symbol.svg', desc: 'AI Coding Assistant' },
+          { name: 'Codex', publisher: 'OpenAI', icon: '/icons/codex.svg', desc: 'AI Coding Agent' },
+          { name: 'SQL', publisher: 'Standard', icon: '/icons/sql.svg', desc: 'Database Query' },
       ];
 
       return (
@@ -166,10 +169,7 @@ export const SideBar: React.FC<SideBarProps> = ({ scrollToSection, activeSection
       case 'json': return <FileJson size={14} className="text-yellow-400" />;
       case 'css': return <FileType size={14} className="text-blue-400" />;
       case 'js': return <Code2 size={14} className="text-yellow-300" />;
-      case 'video': return <Video size={14} className="text-red-400" />;
-      case 'fig': return <FileType size={14} className="text-purple-400" />;
       case 'py': return <Code2 size={14} className="text-green-400" />;
-      case 'img': return <Image size={14} className="text-orange-400" />;
       case 'md': return <FileText size={14} className="text-gray-300" />;
       default: return <FileText size={14} />;
     }
