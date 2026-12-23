@@ -1,19 +1,25 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Header } from './components/layout/Header';
 import { ActivityBar } from './components/layout/ActivityBar';
 import { SideBar } from './components/layout/SideBar';
 import { StatusBar } from './components/layout/StatusBar';
+import { Minimap } from './components/layout/Minimap';
 import { Hero } from './components/sections/Hero';
 import { About } from './components/sections/About';
+import { RunProject } from './components/sections/RunProject';
 import { FiberSkyProject } from './components/sections/FiberSkyProject';
 import { PhotoboothPermadProject } from './components/sections/PhotoboothPermadProject';
 import { QuizProject } from './components/sections/QuizProject';
-import { PythonProjects } from './components/sections/PythonProjects';
 import { Contact } from './components/sections/Contact';
 import { MouseTrail } from './components/ui/MouseTrail';
+import { SplashScreen } from './components/ui/SplashScreen';
+import { prefersReducedMotion, sessionFlag } from './hooks/useInView';
 import { FILE_TABS } from './constants';
 import { SectionId } from './types';
 import { X, Code2, FileJson, FileType, FileText, Info } from 'lucide-react';
+
+// These sections stay hidden until the "Run Project" terminal has launched them.
+const PROJECT_SECTIONS: SectionId[] = ['fiber-sky', 'photobooth-permad', 'quiz'];
 
 function App() {
   const [activeActivity, setActiveActivity] = useState('explorer');
@@ -21,8 +27,38 @@ function App() {
   const [sidebarVisible, setSidebarVisible] = useState(true);
   const [showOrientationAlert, setShowOrientationAlert] = useState(false);
 
+  // Splash plays once per visit (and never with reduced motion); the hero intro waits for it.
+  const [showSplash] = useState(() => !sessionFlag.get('workspace-opened') && !prefersReducedMotion());
+  const [booted, setBooted] = useState(!showSplash);
+  const handleReveal = useCallback(() => {
+    sessionFlag.set('workspace-opened');
+    setBooted(true);
+  }, []);
+
+  const [projectsLaunched, setProjectsLaunched] = useState(() => sessionFlag.get('projects-launched'));
+  const [runSignal, setRunSignal] = useState(0);
+  const pendingTarget = useRef<SectionId | null>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
+
+  const handleLaunched = useCallback(() => {
+    sessionFlag.set('projects-launched');
+    setProjectsLaunched(true);
+    const target = pendingTarget.current ?? 'fiber-sky';
+    pendingTarget.current = null;
+    // Give React a moment to render the project sections, then glide down to them.
+    window.setTimeout(() => document.getElementById(target)?.scrollIntoView({ behavior: 'smooth' }), 250);
+  }, []);
+
   // Scroll to section logic
   const scrollToSection = (id: SectionId) => {
+    if (!projectsLaunched && PROJECT_SECTIONS.includes(id)) {
+      // Project not launched yet: go to the terminal, run it, then continue to the project.
+      pendingTarget.current = id;
+      setRunSignal((n) => n + 1);
+      document.getElementById('run-projects')?.scrollIntoView({ behavior: 'smooth' });
+      return;
+    }
     const element = document.getElementById(id);
     if (element) {
       element.scrollIntoView({ behavior: 'smooth' });
@@ -65,7 +101,7 @@ function App() {
     });
 
     return () => observer.disconnect();
-  }, []);
+  }, [projectsLaunched]); // project sections only exist once launched
 
   const getTabIcon = (iconStr: string) => {
      switch (iconStr) {
@@ -73,7 +109,6 @@ function App() {
        case 'json': return <FileJson size={13} className="text-[#cbcb41] mr-1.5" />;
        case 'css': return <FileType size={13} className="text-[#42a5f5] mr-1.5" />;
        case 'js': return <Code2 size={13} className="text-[#f1e05a] mr-1.5" />;
-       case 'py': return <Code2 size={13} className="text-[#3572a5] mr-1.5" />;
        case 'md': return <FileText size={13} className="text-[#9e9e9e] mr-1.5" />;
        default: return <FileText size={13} className="text-[#9e9e9e] mr-1.5" />;
      }
@@ -81,6 +116,7 @@ function App() {
 
   return (
     <div className="flex flex-col h-screen bg-vscode-bg text-vscode-text font-sans overflow-hidden">
+      {showSplash && <SplashScreen onReveal={handleReveal} />}
       <MouseTrail />
       <Header />
       
@@ -126,15 +162,24 @@ function App() {
                 ))}
             </div>
             
-            {/* Scrollable Content */}
-            <div className="flex-1 overflow-y-auto scroll-smooth relative" id="main-scroll">
-                <Hero />
-                <About />
-                <FiberSkyProject />
-                <PhotoboothPermadProject />
-                <QuizProject />
-                <PythonProjects />
-                <Contact />
+            {/* Scrollable Content (from xl, the right padding is the minimap's column; keep it equal to MINIMAP_WIDTH) */}
+            <div className="flex-1 relative min-h-0">
+                <div ref={scrollRef} className="absolute inset-0 overflow-y-auto scroll-smooth xl:pr-[76px]" id="main-scroll">
+                    <div ref={contentRef}>
+                        <Hero ready={booted} />
+                        <About />
+                        <RunProject launched={projectsLaunched} runSignal={runSignal} onLaunched={handleLaunched} />
+                        {projectsLaunched && (
+                            <div className="motion-safe:animate-fade-in">
+                                <FiberSkyProject />
+                                <PhotoboothPermadProject />
+                                <QuizProject />
+                            </div>
+                        )}
+                        <Contact />
+                    </div>
+                </div>
+                <Minimap scrollRef={scrollRef} contentRef={contentRef} />
             </div>
         </div>
       </div>

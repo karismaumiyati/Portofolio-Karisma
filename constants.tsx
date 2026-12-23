@@ -6,7 +6,6 @@ export const FILE_TABS: FileTab[] = [
   { id: 'fiber-sky', name: 'FiberSky.css', icon: 'css', language: 'CSS' },
   { id: 'photobooth-permad', name: 'PhotoboothPermad.tsx', icon: 'tsx', language: 'TypeScript React' },
   { id: 'quiz', name: 'SekawanQuiz.js', icon: 'js', language: 'JavaScript' },
-  { id: 'python', name: 'Scripts.py', icon: 'py', language: 'Python' },
   { id: 'contact', name: 'Contact.md', icon: 'md', language: 'Markdown' },
 ];
 

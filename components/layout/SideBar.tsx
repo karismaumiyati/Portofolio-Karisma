@@ -169,7 +169,6 @@ export const SideBar: React.FC<SideBarProps> = ({ scrollToSection, activeSection
       case 'json': return <FileJson size={14} className="text-yellow-400" />;
       case 'css': return <FileType size={14} className="text-blue-400" />;
       case 'js': return <Code2 size={14} className="text-yellow-300" />;
-      case 'py': return <Code2 size={14} className="text-green-400" />;
       case 'md': return <FileText size={14} className="text-gray-300" />;
       default: return <FileText size={14} />;
     }

@@ -26,7 +26,6 @@ export type SectionId =
   | 'fiber-sky' 
   | 'photobooth-permad'
   | 'quiz'
-  | 'python'
   | 'contact';
 
 export interface FileTab {
