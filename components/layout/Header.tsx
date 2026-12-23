@@ -1,8 +1,13 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { NAV_ITEMS } from '../../constants';
-import { LayoutTemplate, Minus, Square, X } from 'lucide-react';
+import { LayoutTemplate, Minus, Square, X, PanelLeftOpen, PanelLeftClose } from 'lucide-react';
 
-export const Header: React.FC = () => {
+interface HeaderProps {
+  sidebarVisible: boolean;
+  onToggleSidebar: () => void;
+}
+
+export const Header: React.FC<HeaderProps> = ({ sidebarVisible, onToggleSidebar }) => {
   const [activeMenu, setActiveMenu] = useState<string | null>(null);
   const headerRef = useRef<HTMLDivElement>(null);
 
@@ -26,6 +31,16 @@ export const Header: React.FC = () => {
   return (
     <div ref={headerRef} className="h-8 bg-vscode-header flex items-center justify-between px-2 select-none z-50 relative border-b border-black">
       <div className="flex items-center space-x-1">
+        {/* Phones have no activity bar, so the explorer is toggled from here (like VS Code's "Toggle Primary Side Bar"). */}
+        <button
+          type="button"
+          onClick={onToggleSidebar}
+          aria-label="Toggle explorer"
+          aria-expanded={sidebarVisible}
+          className="sm:hidden h-8 w-8 -ml-2 flex items-center justify-center text-vscode-text hover:bg-[#505050]"
+        >
+          {sidebarVisible ? <PanelLeftClose size={16} /> : <PanelLeftOpen size={16} />}
+        </button>
         <img src="https://upload.wikimedia.org/wikipedia/commons/9/9a/Visual_Studio_Code_1.35_icon.svg" alt="VSCode" className="w-4 h-4 ml-1 mr-2" />
         <div className="flex text-[13px] text-[#cccccc]">
           {NAV_ITEMS.map((item) => (
@@ -59,7 +74,7 @@ export const Header: React.FC = () => {
         </div>
       </div>
       
-      <div className="text-vscode-text/60 text-xs font-medium absolute left-1/2 transform -translate-x-1/2 hidden md:block">
+      <div className="text-vscode-text/60 text-xs font-medium absolute left-1/2 transform -translate-x-1/2 hidden lg:block">
         Karisma Umiyati - Portfolio
       </div>
 

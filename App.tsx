@@ -24,7 +24,9 @@ const PROJECT_SECTIONS: SectionId[] = ['fiber-sky', 'photobooth-permad', 'quiz']
 function App() {
   const [activeActivity, setActiveActivity] = useState('explorer');
   const [activeSection, setActiveSection] = useState<SectionId>('hero');
-  const [sidebarVisible, setSidebarVisible] = useState(true);
+  // Phones and small tablets start with the explorer closed so it doesn't cover the page; it opens on tap.
+  const [sidebarVisible, setSidebarVisible] = useState(() => window.innerWidth >= 1024);
+  const toggleSidebar = () => setSidebarVisible((visible) => !visible);
   const [showOrientationAlert, setShowOrientationAlert] = useState(false);
 
   // Splash plays once per visit (and never with reduced motion); the hero intro waits for it.
@@ -52,6 +54,8 @@ function App() {
 
   // Scroll to section logic
   const scrollToSection = (id: SectionId) => {
+    // Below md the explorer floats over the page, so close it once a file is picked.
+    if (window.innerWidth < 768) setSidebarVisible(false);
     if (!projectsLaunched && PROJECT_SECTIONS.includes(id)) {
       // Project not launched yet: go to the terminal, run it, then continue to the project.
       pendingTarget.current = id;
@@ -118,19 +122,19 @@ function App() {
     <div className="flex flex-col h-screen bg-vscode-bg text-vscode-text font-sans overflow-hidden">
       {showSplash && <SplashScreen onReveal={handleReveal} />}
       <MouseTrail />
-      <Header />
+      <Header sidebarVisible={sidebarVisible} onToggleSidebar={toggleSidebar} />
       
       <div className="flex flex-1 overflow-hidden relative z-10">
         <div className="hidden sm:flex flex-col h-full bg-vscode-activity z-40 border-r border-[#1e1e1e]">
            <ActivityBar 
                activeTab={activeActivity} 
                setActiveTab={setActiveActivity} 
-               toggleSidebar={() => setSidebarVisible(!sidebarVisible)}
+               toggleSidebar={toggleSidebar}
                sidebarVisible={sidebarVisible}
            />
         </div>
         
-        <div className={`${sidebarVisible ? 'flex' : 'hidden'} md:flex flex-col h-full bg-vscode-sidebar z-30 border-r border-[#1e1e1e] absolute md:static`}>
+        <div className={`${sidebarVisible ? 'flex' : 'hidden'} md:flex flex-col h-full bg-vscode-sidebar z-30 border-r border-[#1e1e1e] absolute left-0 sm:left-[49px] md:static`}>
            <SideBar 
                scrollToSection={scrollToSection} 
                activeSection={activeSection} 
@@ -138,6 +142,16 @@ function App() {
                activeActivity={activeActivity}
            />
         </div>
+
+        {/* Below md the explorer is a drawer over the page: dim the page and close on tap outside. */}
+        {sidebarVisible && (
+            <div
+                data-sidebar-backdrop
+                aria-hidden="true"
+                onClick={() => setSidebarVisible(false)}
+                className="md:hidden absolute inset-0 z-20 bg-black/50"
+            ></div>
+        )}
 
         {/* Main Editor Area */}
         <div className="flex-1 flex flex-col bg-[#1e1e1e] overflow-hidden min-w-0">
