@@ -43,13 +43,23 @@ function App() {
   const scrollRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
 
+  // Scroll only the editor pane. Element.scrollIntoView() also scrolls the overflow-hidden layout
+  // wrappers on short (landscape phone) screens, which pushed the tab bar out of view.
+  const scrollToElement = (id: string) => {
+    const scroller = scrollRef.current;
+    const element = document.getElementById(id);
+    if (!scroller || !element) return;
+    const top = element.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
+    scroller.scrollTo({ top, behavior: 'smooth' });
+  };
+
   const handleLaunched = useCallback(() => {
     sessionFlag.set('projects-launched');
     setProjectsLaunched(true);
     const target = pendingTarget.current ?? 'fiber-sky';
     pendingTarget.current = null;
     // Give React a moment to render the project sections, then glide down to them.
-    window.setTimeout(() => document.getElementById(target)?.scrollIntoView({ behavior: 'smooth' }), 250);
+    window.setTimeout(() => scrollToElement(target), 250);
   }, []);
 
   // Scroll to section logic
@@ -60,13 +70,10 @@ function App() {
       // Project not launched yet: go to the terminal, run it, then continue to the project.
       pendingTarget.current = id;
       setRunSignal((n) => n + 1);
-      document.getElementById('run-projects')?.scrollIntoView({ behavior: 'smooth' });
+      scrollToElement('run-projects');
       return;
     }
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
+    scrollToElement(id);
   };
 
   // Check orientation logic
@@ -125,7 +132,7 @@ function App() {
       <Header sidebarVisible={sidebarVisible} onToggleSidebar={toggleSidebar} />
       
       <div className="flex flex-1 overflow-hidden relative z-10">
-        <div className="hidden sm:flex flex-col h-full bg-vscode-activity z-40 border-r border-[#1e1e1e]">
+        <div className="hidden sm:flex flex-col h-full overflow-hidden bg-vscode-activity z-40 border-r border-[#1e1e1e]">
            <ActivityBar 
                activeTab={activeActivity} 
                setActiveTab={setActiveActivity} 
