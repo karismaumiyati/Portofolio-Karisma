@@ -100,6 +100,17 @@ dialog.pet-wardrobe[open] { width: 100vw; height: 100dvh; display: flex; overflo
 .pet-ui .pet-send:hover:not(:disabled) { background: #83dd7d; }
 .pet-ui .pet-send:disabled { background: #c9bda9; color: #5d4d50; box-shadow: inset 2px 2px 0 #ddd2bf, inset -2px -2px 0 #a39680; }
 
+/* bot check */
+.pet-ui .pet-side form[hidden] { display: none; }
+.pet-ui .pet-extra { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.pet-ui .pet-check { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.pet-ui .pet-check h3 { margin: 0; outline: none; }
+.pet-ui .pet-check p { font-size: 16px; }
+.pet-ui .pet-check p:empty { display: none; }
+.pet-ui .pet-check-options { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.pet-ui .pet-check .pet-item { width: auto; height: 74px; }
+.pet-ui .pet-check > .pet-btn { margin-top: auto; }
+
 /* doors: swing in hard steps, like sprite frames */
 .pet-ui .pet-door {
   position: absolute; top: 0; bottom: 0; width: 50%; z-index: 3; display: grid; grid-template-rows: 3fr 2fr; gap: 20px; padding: 24px;

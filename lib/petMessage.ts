@@ -18,6 +18,25 @@ export interface PetMessage extends PetDraft {
   createdAt: string;
 }
 
+/** "Click the panda": the shape to pick out of a few. */
+export interface PetQuestion {
+  target: number;
+  options: number[];
+}
+
+export interface PetChallenge extends PetQuestion {
+  token: string;
+}
+
+// Animals everyone recognises: cat, rabbit, panda, cow, elephant, giraffe, duck, penguin, frog, whale.
+const FAMILIAR = [0, 2, 4, 10, 12, 13, 14, 16, 18, 22];
+
+export function makeQuestion(): PetQuestion {
+  const left = [...FAMILIAR];
+  const options = Array.from({ length: 4 }, () => left.splice(Math.floor(Math.random() * left.length), 1)[0]);
+  return { options, target: options[Math.floor(Math.random() * options.length)] };
+}
+
 export const NAME_MAX = 24;
 export const MESSAGE_MAX = 500;
 /** Up to this many characters the pet says it in a bubble; longer messages travel in an envelope. */

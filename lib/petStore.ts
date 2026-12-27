@@ -4,8 +4,12 @@ import type { PetDraft, PetMessage } from './petMessage.js';
 export type Query = (text: string, params?: unknown[]) => Promise<Record<string, any>[]>;
 
 const SHOWN = 40; // newest messages sent to the page
-const LIMIT = 3; // messages per visitor...
-const WINDOW = '10 minutes'; // ...in this window
+// Messages one visitor may send per period.
+const LIMITS: [count: number, period: string][] = [
+  [1, '30 seconds'],
+  [3, '10 minutes'],
+  [10, '1 day'],
+];
 
 const toMessage = (r: Record<string, any>): PetMessage => ({
   id: String(r.id),
@@ -19,7 +23,9 @@ const toMessage = (r: Record<string, any>): PetMessage => ({
 export function createPetStore(query: Query, salt: string) {
   let ready: Promise<unknown> | null = null;
   const setup = () => {
-    ready ??= query(`create table if not exists pet_messages (
+    ready ??= Promise.all([
+      query('create table if not exists pet_challenges (id text primary key, used_at timestamptz not null default now())'),
+      query(`create table if not exists pet_messages (
       id bigint generated always as identity primary key,
       name text not null,
       message text not null,
@@ -30,7 +36,8 @@ export function createPetStore(query: Query, salt: string) {
       visitor text not null,
       hidden boolean not null default false,
       created_at timestamptz not null default now()
-    )`).catch((error) => {
+    )`),
+    ]).catch((error) => {
       ready = null; // try again on the next request
       throw error;
     });
@@ -47,6 +54,14 @@ export function createPetStore(query: Query, salt: string) {
       return rows.map(toMessage);
     },
 
+    /** Marks a bot check as used. False when it already was. */
+    async useChallenge(id: string): Promise<boolean> {
+      await setup();
+      await query(`delete from pet_challenges where used_at < now() - interval '1 day'`);
+      const rows = await query('insert into pet_challenges (id) values ($1) on conflict do nothing returning id', [id]);
+      return rows.length > 0;
+    },
+
     /** Returns null when this visitor has sent too many messages recently. */
     async add(draft: PetDraft, ip: string): Promise<PetMessage | null> {
       await setup();
@@ -56,8 +71,10 @@ export function createPetStore(query: Query, salt: string) {
       const rows = await query(
         `insert into pet_messages (name, message, shape, color, cloth, acc, visitor)
          select $1::text, $2::text, $3::smallint, $4::smallint, $5::smallint, $6::jsonb, $7::text
-         where (select count(*) from pet_messages
-                where visitor = $7::text and created_at > now() - interval '${WINDOW}') < ${LIMIT}
+         where ${LIMITS.map(
+           ([count, period]) =>
+             `(select count(*) from pet_messages where visitor = $7::text and created_at > now() - interval '${period}') < ${count}`
+         ).join(' and ')}
          returning id, name, message, shape, color, cloth, acc, created_at`,
         [draft.name, draft.message, shape, color, cloth, JSON.stringify(acc), visitor]
       );

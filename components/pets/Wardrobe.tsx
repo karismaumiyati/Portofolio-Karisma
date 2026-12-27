@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { isLetter, MESSAGE_MAX, NAME_MAX, type PetLook, type PetMessage } from '../../lib/petMessage';
+import { isLetter, MESSAGE_MAX, NAME_MAX, type PetChallenge, type PetLook, type PetMessage } from '../../lib/petMessage';
 import { prefersReducedMotion } from '../../hooks/useInView';
-import { sendMessage } from './messages';
+import { loadChallenge, sendMessage } from './messages';
 import { Bubble, ICONS, PetPicture, PixelIcon } from './parts';
 import { paintRoom, ROOM_H, ROOM_W } from './room';
 import { drawPet, petBitmap, PX, randomLook, STAGE_H, STAGE_W, toggleAcc } from './sprites';
@@ -9,7 +9,10 @@ import { drawPet, petBitmap, PX, randomLook, STAGE_H, STAGE_W, toggleAcc } from 
 const START: PetLook = { shape: 0, color: 0, cloth: -1, acc: [] };
 const PET_X = 30; // stage position in the room: centered on the rug
 const PET_Y = 18;
+const CHECK_MS = 3200; // the server turns down answers that come sooner than 3 seconds
 const DOOR_MS = 700; // keep in sync with .pet-door in pets.css
+
+const CHECK_LOOKS: PetLook[] = PX.SHAPES.map((_, shape) => ({ ...START, shape }));
 
 interface ShelfItem {
   key: string;
@@ -96,6 +99,11 @@ export const Wardrobe: React.FC<WardrobeProps> = ({ onClose, onSent }) => {
   const [message, setMessage] = useState('');
   const [sending, setSending] = useState(false);
   const [error, setError] = useState('');
+  const [challenge, setChallenge] = useState<PetChallenge | null>(null);
+  const [checking, setChecking] = useState(false); // message written, bot check showing
+  const askedAt = useRef(0);
+  const checkTitle = useRef<HTMLHeadingElement>(null);
+  const website = useRef<HTMLInputElement>(null);
   const closing = useRef(false);
   const text = message.trim();
 
@@ -105,6 +113,21 @@ export const Wardrobe: React.FC<WardrobeProps> = ({ onClose, onSent }) => {
     const timer = window.setTimeout(() => setDoors('open'), 120);
     return () => window.clearTimeout(timer);
   }, []);
+
+  const ask = async () => {
+    const next = await loadChallenge();
+    askedAt.current = Date.now();
+    setChallenge(next);
+  };
+
+  // Asked for early, so it's ready by the time the message is written.
+  useEffect(() => {
+    ask().catch(() => {});
+  }, []);
+
+  useEffect(() => {
+    if (checking) checkTitle.current?.focus();
+  }, [checking, challenge]);
 
   // Doors swing shut first, then the dialog goes away.
   const close = (then?: () => void) => {
@@ -126,10 +149,30 @@ export const Wardrobe: React.FC<WardrobeProps> = ({ onClose, onSent }) => {
     setSending(true);
     setError('');
     try {
-      const sent = await sendMessage({ name, message, look });
+      if (!challenge) await ask();
+      setChecking(true);
+    } catch (err) {
+      setError((err as Error).message);
+    }
+    setSending(false);
+  };
+
+  const answer = async (pick: number) => {
+    if (sending || closing.current || !challenge) return;
+    setSending(true);
+    setError('');
+    try {
+      const wait = askedAt.current + CHECK_MS - Date.now();
+      if (wait > 0) await new Promise((resolve) => window.setTimeout(resolve, wait));
+      const sent = await sendMessage({ name, message, look }, { challenge, pick, website: website.current?.value ?? '' });
       close(() => onSent(sent));
     } catch (err) {
       setError((err as Error).message);
+      // A check only works once: get the next one.
+      await ask().catch(() => {
+        setChallenge(null);
+        setChecking(false);
+      });
       setSending(false);
     }
   };
@@ -211,7 +254,27 @@ export const Wardrobe: React.FC<WardrobeProps> = ({ onClose, onSent }) => {
                 ))}
               </div>
             </section>
-            <form onSubmit={submit}>
+            {checking && challenge && (
+              <section className="pet-check" aria-labelledby="pet-check-title">
+                <h3 id="pet-check-title" tabIndex={-1} ref={checkTitle}>Klik {PX.SHAPES[challenge.target].n}</h3>
+                <p>Biar kami tahu kamu bukan bot.</p>
+                <div className="pet-check-options">
+                  {challenge.options.map((shape) => (
+                    <button key={shape} type="button" className="pet-item" aria-label={PX.SHAPES[shape].n} disabled={sending} onClick={() => answer(shape)}>
+                      <PetPicture look={CHECK_LOOKS[shape]} scale={1.5} />
+                    </button>
+                  ))}
+                </div>
+                <p role="status">{sending ? 'Mengirim...' : ''}</p>
+                {error && <p role="alert" className="pet-error">{error}</p>}
+                <button type="button" className="pet-btn" disabled={sending} onClick={() => { setChecking(false); setError(''); }}>
+                  Ubah pesan
+                </button>
+              </section>
+            )}
+            <form onSubmit={submit} hidden={checking}>
+              {/* Honeypot: people never see this field, bots fill it in. */}
+              <input ref={website} className="pet-extra" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
               <h3>Pesan</h3>
               <input
                 className="pet-field"
@@ -238,7 +301,7 @@ export const Wardrobe: React.FC<WardrobeProps> = ({ onClose, onSent }) => {
               </p>
               {error && <p role="alert" className="pet-error">{error}</p>}
               <button type="submit" className="pet-btn pet-send" disabled={!text || sending}>
-                {sending ? 'Mengirim...' : 'Kirim pesan'}
+                Kirim pesan
               </button>
             </form>
           </div>
