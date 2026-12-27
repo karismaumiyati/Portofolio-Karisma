@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React, { useState, useEffect, useRef, useCallback, lazy, Suspense } from 'react';
 import { Header } from './components/layout/Header';
 import { ActivityBar } from './components/layout/ActivityBar';
 import { SideBar } from './components/layout/SideBar';
@@ -17,6 +17,9 @@ import { prefersReducedMotion, sessionFlag } from './hooks/useInView';
 import { FILE_TABS } from './constants';
 import { SectionId } from './types';
 import { X, Code2, FileJson, FileType, FileText, Info } from 'lucide-react';
+
+// The pixel pets load after the page itself.
+const PetFloor = lazy(() => import('./components/pets/PetFloor'));
 
 // These sections stay hidden until the "Run Project" terminal has launched them.
 const PROJECT_SECTIONS: SectionId[] = ['fiber-sky', 'photobooth-permad', 'quiz'];
@@ -201,6 +204,9 @@ function App() {
                     </div>
                 </div>
                 <Minimap scrollRef={scrollRef} contentRef={contentRef} />
+                <Suspense fallback={null}>
+                    <PetFloor />
+                </Suspense>
             </div>
         </div>
       </div>
@@ -209,7 +215,7 @@ function App() {
 
       {/* VS Code Style Notification Toast */}
       {showOrientationAlert && (
-          <div className="fixed bottom-10 right-4 z-[100] max-w-sm w-full bg-[#252526] border border-[#454545] shadow-2xl rounded-sm animate-float">
+          <div className="fixed bottom-36 right-4 z-[100] max-w-sm w-full bg-[#252526] border border-[#454545] shadow-2xl rounded-sm animate-float">
               <div className="flex items-center justify-between px-3 py-2 bg-[#1e1e1e] border-b border-[#454545]">
                   <div className="flex items-center text-vscode-accent text-xs font-bold">
                       <Info size={14} className="mr-2" />
