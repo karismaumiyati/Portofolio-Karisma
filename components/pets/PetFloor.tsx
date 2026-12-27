@@ -8,9 +8,10 @@ import { type Anim, COW, drawPet, petBitmap, PX, RESIDENTS, STAGE_H, STAGE_W } f
 import { Wardrobe } from './Wardrobe';
 import './pets.css';
 
-// Screen px per sprite px: about 1.5, but always a whole number of device pixels so the pixels stay square.
+// Screen px per sprite px: about 1.5 (a bit smaller on phones), but always a whole number of device pixels so the pixels stay square.
 const DPR = window.devicePixelRatio || 1;
-const SCALE = Math.max(1, Math.round(1.5 * DPR)) / DPR;
+const TARGET = Math.min(window.innerWidth, window.innerHeight) < 600 ? 1.25 : 1.5;
+const SCALE = Math.max(1, Math.round(TARGET * DPR)) / DPR;
 const BODY = PX.W * SCALE;
 const MIN_PETS = 3;
 

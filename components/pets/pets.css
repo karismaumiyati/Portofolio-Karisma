@@ -5,9 +5,9 @@
   --wood: #d8bf9c;
   --wood-light: #f1e0c4;
   --wood-dark: #a88862;
-  --pink: #f46fa8;
-  --pink-light: #ffb3d1;
-  --pink-dark: #b83a74;
+  --navy: #24386b;
+  --navy-light: #5673b8;
+  --navy-dark: #14224a;
   font-family: 'VT323', 'Fira Code', monospace;
   color: var(--ink);
   line-height: 1;
@@ -63,8 +63,8 @@ dialog.pet-wardrobe[open] { width: 100vw; height: 100dvh; display: flex; overflo
   position: relative; margin: auto; width: 100%; max-width: 876px; perspective: 1400px;
   background: var(--wood); border: 4px solid var(--ink); box-shadow: inset 3px 3px 0 var(--wood-light), inset -3px -3px 0 var(--wood-dark), 8px 8px 0 #1a0f18;
 }
-.pet-ui .pet-titlebar { display: flex; align-items: center; justify-content: space-between; padding: 4px 6px 4px 12px; background: var(--pink); border-bottom: 4px solid var(--ink); box-shadow: inset 0 3px 0 var(--pink-light), inset 0 -3px 0 var(--pink-dark); }
-.pet-ui .pet-titlebar h2 { font: 400 14px/1.4 'Press Start 2P', monospace; }
+.pet-ui .pet-titlebar { display: flex; align-items: center; justify-content: space-between; padding: 4px 6px 4px 12px; background: var(--navy); border-bottom: 4px solid var(--ink); box-shadow: inset 0 3px 0 var(--navy-light), inset 0 -3px 0 var(--navy-dark); }
+.pet-ui .pet-titlebar h2 { font: 400 14px/1.4 'Press Start 2P', monospace; color: var(--paper); }
 .pet-ui h3 { font: 400 10px/1.4 'Press Start 2P', monospace; margin-bottom: 5px; }
 .pet-ui .pet-inside { display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 8px 12px; padding: 8px 12px 12px; }
 .pet-ui .pet-inside > .pet-shelf, .pet-ui .pet-bottom { grid-column: 1 / -1; }
@@ -75,7 +75,7 @@ dialog.pet-wardrobe[open] { width: 100vw; height: 100dvh; display: flex; overflo
 .pet-ui .pet-rail::-webkit-scrollbar { display: none; }
 .pet-ui .pet-item { flex: none; width: 78px; height: 84px; padding: 0; display: flex; align-items: flex-end; justify-content: center; overflow: hidden; background: var(--wood-light); border: 2px solid var(--ink); box-shadow: inset 2px 2px 0 #fffaf0, inset -2px -2px 0 var(--wood-dark); }
 .pet-ui .pet-item:hover { background: #fff3d9; }
-.pet-ui .pet-item[aria-pressed='true'] { background: var(--pink-light); box-shadow: inset 0 0 0 3px var(--pink-dark); }
+.pet-ui .pet-item[aria-pressed='true'] { background: #b4c8f0; box-shadow: inset 0 0 0 3px var(--navy); }
 .pet-ui .pet-item .pet-pixels { flex: none; }
 
 .pet-ui .pet-display { position: relative; align-self: start; border: 2px solid var(--ink); overflow: hidden; }
@@ -90,7 +90,7 @@ dialog.pet-wardrobe[open] { width: 100vw; height: 100dvh; display: flex; overflo
 .pet-ui .pet-colors { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
 .pet-ui .pet-color { height: 26px; padding: 0; border: 2px solid var(--ink); box-shadow: inset 2px 2px 0 rgb(255 255 255 / 0.45), inset -2px -2px 0 rgb(0 0 0 / 0.2); }
 .pet-ui .pet-color[data-original] { background: linear-gradient(90deg, #f2a65a 0 25%, #fbf7ee 25% 50%, #6b5260 50% 75%, #79b84a 75%); }
-.pet-ui .pet-color[aria-pressed='true'] { box-shadow: inset 0 0 0 2px #fff, 0 0 0 2px var(--pink-dark); }
+.pet-ui .pet-color[aria-pressed='true'] { box-shadow: inset 0 0 0 2px #fff, 0 0 0 2px var(--navy); }
 .pet-ui .pet-field { display: block; width: 100%; padding: 5px 8px; font: inherit; font-size: 18px; color: var(--ink); background: var(--paper); border: 2px solid var(--ink); border-radius: 0; box-shadow: inset 2px 2px 0 #dccbb0; }
 .pet-ui .pet-field::placeholder { color: #7a6470; opacity: 1; }
 .pet-ui textarea.pet-field { flex: 1; min-height: 52px; resize: none; }
@@ -103,10 +103,10 @@ dialog.pet-wardrobe[open] { width: 100vw; height: 100dvh; display: flex; overflo
 /* doors: swing in hard steps, like sprite frames */
 .pet-ui .pet-door {
   position: absolute; top: 0; bottom: 0; width: 50%; z-index: 3; display: grid; grid-template-rows: 3fr 2fr; gap: 20px; padding: 24px;
-  background: #b98253; border: 3px solid var(--ink); box-shadow: inset 4px 4px 0 #dba877, inset -4px -4px 0 #865531;
+  background: var(--navy); border: 3px solid var(--ink); box-shadow: inset 4px 4px 0 var(--navy-light), inset -4px -4px 0 var(--navy-dark);
   backface-visibility: hidden; transition: transform 700ms steps(9), visibility 0s;
 }
-.pet-ui .pet-door i { background: #a87246; border: 3px solid #6f4226; box-shadow: inset 4px 4px 0 #865531, inset -4px -4px 0 #c99263; }
+.pet-ui .pet-door i { background: #1e3060; border: 3px solid #101b3c; box-shadow: inset 4px 4px 0 var(--navy-dark), inset -4px -4px 0 #4560a3; }
 .pet-ui .pet-door b { position: absolute; top: 50%; width: 14px; height: 28px; background: #ffd35c; border: 3px solid var(--ink); }
 .pet-ui .pet-door-left { left: 0; transform-origin: left; }
 .pet-ui .pet-door-right { right: 0; transform-origin: right; }

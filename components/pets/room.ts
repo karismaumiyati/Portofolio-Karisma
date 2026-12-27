@@ -14,34 +14,34 @@ export function paintRoom(ctx: CanvasRenderingContext2D) {
     HEART.forEach((row, j) => [...row].forEach((ch, i) => ch === '#' && r(c, x + i * k, y + j * k, k, k)));
 
   // wall, ceiling trim, baseboard, floor
-  r('#f6a9c9', 0, 0, ROOM_W, FLOOR);
-  for (let y = 6; y < FLOOR - 3; y += 6) for (let x = (y / 6) % 2 ? 3 : 7; x < ROOM_W; x += 8) r('#f9bfd7', x, y);
+  r('#2f4480', 0, 0, ROOM_W, FLOOR);
+  for (let y = 6; y < FLOOR - 3; y += 6) for (let x = (y / 6) % 2 ? 3 : 7; x < ROOM_W; x += 8) r('#4a62a3', x, y);
   r('#9fd3ee', 0, 0, ROOM_W, 4);
   for (const [x, w] of [[8, 14], [40, 9], [66, 18], [104, 12]]) {
     r('#ffffff', x, 1, w, 2);
     r('#ffffff', x + 2, 0, w - 5, 1);
   }
-  r('#e07fab', 0, 4, ROOM_W, 1);
-  r('#fbe3ee', 0, FLOOR - 3, ROOM_W, 3);
-  r('#d987ae', 0, FLOOR - 1, ROOM_W, 1);
-  r('#fad3e3', 0, FLOOR, ROOM_W, ROOM_H - FLOOR);
-  for (let y = FLOOR + 5; y < ROOM_H; y += 6) r('#f3bdd4', 0, y, ROOM_W, 1);
+  r('#17254f', 0, 4, ROOM_W, 1);
+  r('#dfe7f6', 0, FLOOR - 3, ROOM_W, 3);
+  r('#7f93c2', 0, FLOOR - 1, ROOM_W, 1);
+  r('#bccae6', 0, FLOOR, ROOM_W, ROOM_H - FLOOR);
+  for (let y = FLOOR + 5; y < ROOM_H; y += 6) r('#a5b6da', 0, y, ROOM_W, 1);
 
   // vanity with a heart mirror
-  heart('#c9628f', 5, 9, 2);
+  heart('#17254f', 5, 9, 2);
   HEART.forEach((row, j) =>
     [...row].forEach((ch, i) => {
       if (ch === '#') r((i + j) % 7 < 2 ? '#f2fbff' : '#c4e6f4', 6 + i * 2 - (i > 4 ? 1 : 0), 10 + Math.floor(j * 1.7), 1 + (i % 8 ? 1 : 0), 2);
     })
   );
-  r('#c9628f', 3, 28, 24, 1);
-  r('#fbe3ee', 3, 29, 24, 3);
-  r('#ee8fb8', 4, 32, 22, 9);
-  r('#c9628f', 14, 32, 1, 9);
+  r('#17254f', 3, 28, 24, 1);
+  r('#dfe7f6', 3, 29, 24, 3);
+  r('#6f8bc9', 4, 32, 22, 9);
+  r('#17254f', 14, 32, 1, 9);
   r('#ffd35c', 9, 36, 2, 1);
   r('#ffd35c', 18, 36, 2, 1);
-  r('#c9628f', 4, 41, 2, 9);
-  r('#c9628f', 24, 41, 2, 9);
+  r('#17254f', 4, 41, 2, 9);
+  r('#17254f', 24, 41, 2, 9);
   r('#7b5fd0', 20, 24, 2, 4);
   r('#ffd35c', 20, 23, 2, 1);
   r('#e2504c', 23, 25, 1, 3);
@@ -76,6 +76,6 @@ export function paintRoom(ctx: CanvasRenderingContext2D) {
       const d = (x / 34) ** 2 + (y / 6) ** 2;
       if (d > 1) continue;
       const stripe = Math.sin(x * 0.75 + Math.sin(y * 0.9 + x * 0.12) * 1.8) > 0.35;
-      r(d > 0.86 ? '#c03e78' : stripe ? '#3a2435' : '#f46fa8', cx + x, cy + y);
+      r(d > 0.86 ? '#17254f' : stripe ? '#24386b' : '#f3ecdc', cx + x, cy + y);
     }
 }

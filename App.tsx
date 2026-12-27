@@ -129,7 +129,8 @@ function App() {
   }
 
   return (
-    <div className="flex flex-col h-screen bg-vscode-bg text-vscode-text font-sans overflow-hidden">
+    // dvh, not just vh: on phones and tablets 100vh reaches behind the browser's own bars and hides the bottom.
+    <div className="flex flex-col h-screen supports-[height:100dvh]:h-dvh bg-vscode-bg text-vscode-text font-sans overflow-hidden">
       {showSplash && <SplashScreen onReveal={handleReveal} />}
       <MouseTrail />
       <Header sidebarVisible={sidebarVisible} onToggleSidebar={toggleSidebar} />
@@ -201,6 +202,8 @@ function App() {
                             </div>
                         )}
                         <Contact />
+                        {/* Floor for the pixel pets, so the end of the page can scroll clear of them. */}
+                        <div aria-hidden="true" className="h-24 bg-black"></div>
                     </div>
                 </div>
                 <Minimap scrollRef={scrollRef} contentRef={contentRef} />
